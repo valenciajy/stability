@@ -1,44 +1,39 @@
-# Stability Team Technical Test
+## Issues and Fixes
+1. POST /tasks
+- menerima input kosong dan memberi return
 
-This repository contains a simple Task Manager API built with Go and Fiber.
-Your task is to improve the stability and correctness of this system.
+{
+    "id": 0,
+    "title": "",
+    "done": false
+}
+- Bug: id tidak valid "0", setiap post baru diberi id yang sama yaitu "0"
+- Perbaikan: mengubah fungsi AddTask sehingga melakukan pengecekan jika ada task sebelumnya dan menggunakan ID setelah task yang sudah ada sehingga ID selalu berbeda
+- Bug: title kosong tapi tetap dibuat
+- Perbaikan: penambahan validasi di function CreateTask di handler untuk memastikan title wajib ada dan return HTTP 400 jika tidak ada
 
-## Setup
+2. DELETE /tasks/:id
+- Bug: delete tetap sukses walaupun task tidak ada
+- Perbaikan: buat pengecekan di fuction DeleteTask di handler agar mengecek bahwa ID valid atau tidak dengan Atoi, jika tidak valid return error 400. Setelah itu ubah function DeleteTask di store agar return boolean, jika menemukan ID yang sama dan delete task tersebut akan return true, jika tidak return false, jika return false maka akan return error 404 task not found. Jika true maka return status 200.
 
-Install dependencies:
-go mod tidy
+3. GET /tasks/:id
+- Bug: di function GetTask seharusnya return status code error tidak 200 tapi 404
+- Perbaikan: return 404 ketika task tidak ada, return 400 jika request tidak valid/id tidak valid
 
-Run the server:
-go run main.go
 
-Server will run at:
-http://localhost:3000
+## Improvements:
+1. Validasi Input
 
-## Available Endpoints
+Menambahkan validasi untuk memastikan bahwa field title tidak kosong dan mengembalikan HTTP 400 jika input tidak valid.
 
-GET /tasks  
-GET /tasks/:id  
-POST /tasks  
-DELETE /tasks/:id
+2. Perbaikan Generasi ID
 
-## Your Tasks
+Meningkatkan mekanisme pembuatan ID dengan cara mengambil ID dari task terakhir yang ada, sehingga tidak lagi menggunakan nilai statis dan setiap task memiliki ID yang unik.
 
-1. Run the project
-2. Identify issues or bugs
-3. Fix the issues
-4. Add one improvement to the project
+3. Penambahan Endpoint Root
 
-Examples of improvements:
-- input validation
-- better error handling
-- improved API responses
-- code refactoring
+Menambahkan endpoint / untuk memastikan bahwa API berjalan dengan baik dan dapat diakses.
 
-## Submission
+4. Validasi ID pada GetTask
 
-Submit a GitHub repository containing:
-- your updated code
-- a README explaining:
-  - what issues you found
-  - how you fixed them
-  - what improvement you added
+Menambahkan pengecekan apakah ID yang diberikan valid atau tidak pada fungsi GetTask, serta mengembalikan HTTP 400 jika format ID tidak valid.

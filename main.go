@@ -13,6 +13,11 @@ func main() {
 	app.Get("/tasks/:id", handlers.GetTask)
 	app.Post("/tasks", handlers.CreateTask)
 	app.Delete("/tasks/:id", handlers.DeleteTask)
+	app.Get("/", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"message": "Task API is running",
+		})
+	})
 
 	app.Listen(":3000")
 }

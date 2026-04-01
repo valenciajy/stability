@@ -20,14 +20,24 @@ func GetTaskByID(id int) *models.Task {
 	return nil
 }
 
-func AddTask(task models.Task) {
+func AddTask(task models.Task) models.Task{
+	if len(Tasks) == 0 {
+		task.ID = 1
+	} else {
+		lastTask := Tasks[len(Tasks)-1]
+		task.ID = lastTask.ID + 1
+	}
+
 	Tasks = append(Tasks, task)
+	return task
 }
 
-func DeleteTask(id int) {
+func DeleteTask(id int) bool {
 	for i, t := range Tasks {
 		if t.ID == id {
 			Tasks = append(Tasks[:i], Tasks[i+1:]...)
+			return true
 		}
 	}
+	return false
 }
